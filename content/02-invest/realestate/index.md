@@ -30,7 +30,7 @@ nav: 부동산
 
 ## 가격 추이
 
-![보유 주택 시세 추이](../assets/img/invest/realestate.svg)
+![보유 주택 시세 추이](../../assets/img/invest/realestate.svg)
 
 노란 띠는 **한국부동산원 시세 범위**(13.5 ~ 15.7억)입니다. 실거래가 이 범위를 넘어서면 호가 상승을 뜻합니다.
 
@@ -44,7 +44,7 @@ nav: 부동산
 
 ## 거래량
 
-![월별 실거래 건수](../assets/img/invest/realestate_volume.svg)
+![월별 실거래 건수](../../assets/img/invest/realestate_volume.svg)
 
 2026년 3월 **4건**으로 거래가 몰렸고, 이후 월 1~3건 수준입니다.
 

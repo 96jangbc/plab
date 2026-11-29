@@ -6,29 +6,20 @@
 한국부동산원 시세를 옮겨 적은 값이며, 갱신 시 이 파일을 수정한다.
 """
 import os
+import json
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'assets', 'img', 'invest')
+DATA = os.path.join(ROOT, 'content', '02-invest', 'realestate', 'data.json')
 
-# 국토교통부 실거래 (계약월, 평균가 억원, 건수) — 42평(140B) 중심
-TRADES = [
-    ('2025.05', 11.35, 1),
-    ('2025.06', 12.40, 2),
-    ('2025.08', 12.90, 1),
-    ('2025.09', 11.40, 1),
-    ('2025.10', 11.90, 2),
-    ('2025.11', 12.85, 2),
-    ('2026.02', 13.50, 1),
-    ('2026.03', 13.06, 4),
-    ('2026.04', 13.70, 2),
-    ('2026.05', 14.08, 3),
-    ('2026.06', 14.70, 3),
-    ('2026.07', 15.45, 1),
-    ('2026.11', 17.20, 1),
-]
 
-# 한국부동산원 A1 시세 (하한, 상한) 억원
-BAND = {'low': 13.5, 'high': 15.7}
+def load_data():
+    """data.json에서 실거래 시계열과 시세 범위를 읽는다. 주간 자동화가 이 파일을 갱신한다."""
+    with open(DATA, encoding='utf-8') as f:
+        d = json.load(f)
+    trades = [(t['month'], float(t['avg']), int(t.get('count', 1))) for t in d['trades']]
+    band = {'low': float(d['band']['low']), 'high': float(d['band']['high'])}
+    return trades, band, d
 
 
 def esc(s):
@@ -159,20 +150,23 @@ def bar_chart(title, series, width=760, height=230, color='#2563eb'):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    trades, band, meta = load_data()
 
-    price = [(m, v) for m, v, _ in TRADES]
-    vol = [(m, n) for m, _, n in TRADES]
+    price = [(m, v) for m, v, _ in trades]
+    vol = [(m, n) for m, _, n in trades]
+    name = meta['complex']['name'].replace('(주상복합)', '')
+    area = meta['complex']['area'].split(' ')[0]
 
     charts = {
         'realestate.svg': line_chart(
-            '보유 주택 시세 추이 · 동탄린스트라우스더레이크 42평',
-            price, band=BAND, note='실거래 월평균 · 국토부'),
+            f'보유 주택 시세 추이 · {name} {area}',
+            price, band=band, note=f"실거래 월평균 · {meta['updated']} 기준"),
         'realestate_volume.svg': bar_chart('월별 실거래 건수', vol),
     }
-    for name, svg in charts.items():
-        open(os.path.join(OUT, name), 'w', encoding='utf-8').write(svg)
-    print(f'realestate charts: {len(charts)}개 · 실거래 {len(TRADES)}개월 '
-          f'({TRADES[0][0]} ~ {TRADES[-1][0]})')
+    for name_, svg in charts.items():
+        open(os.path.join(OUT, name_), 'w', encoding='utf-8').write(svg)
+    print(f'realestate charts: {len(charts)}개 · 실거래 {len(trades)}개월 '
+          f'({trades[0][0]} ~ {trades[-1][0]})')
 
 
 if __name__ == '__main__':

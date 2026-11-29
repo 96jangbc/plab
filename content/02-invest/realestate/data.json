@@ -1,0 +1,27 @@
+{
+  "complex": {
+    "name": "동탄린스트라우스더레이크(주상복합)",
+    "no": 114565,
+    "area": "42평 (140B / 106㎡)",
+    "address": "경기도 화성시 동탄구 송동"
+  },
+  "updated": "2026-11-29",
+  "trades": [
+    { "month": "2025.05", "avg": 11.35, "count": 1 },
+    { "month": "2025.06", "avg": 12.40, "count": 2 },
+    { "month": "2025.08", "avg": 12.90, "count": 1 },
+    { "month": "2025.09", "avg": 11.40, "count": 1 },
+    { "month": "2025.10", "avg": 11.90, "count": 2 },
+    { "month": "2025.11", "avg": 12.85, "count": 2 },
+    { "month": "2026.02", "avg": 13.50, "count": 1 },
+    { "month": "2026.03", "avg": 13.06, "count": 4 },
+    { "month": "2026.04", "avg": 13.70, "count": 2 },
+    { "month": "2026.05", "avg": 14.08, "count": 3 },
+    { "month": "2026.06", "avg": 14.70, "count": 3 },
+    { "month": "2026.07", "avg": 15.45, "count": 1 },
+    { "month": "2026.11", "avg": 17.20, "count": 1 }
+  ],
+  "band": { "low": 13.5, "high": 15.7 },
+  "jeonseRatio": 54,
+  "latestTrade": { "month": "2026.11", "price": "17억 2,000", "floor": "20층" }
+}

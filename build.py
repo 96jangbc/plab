@@ -68,16 +68,31 @@ def md_to_html(md):
             out.append('<li>%s</li>' % inline(m.group(1))); i += 1; continue
         m = re.match(r'^\s*>\s?(.*)$', ln)
         if m:
-            close_list(lst); out.append('<blockquote>%s</blockquote>' % inline(m.group(1))); i += 1; continue
+            close_list(lst)
+            buf = []
+            while i < len(lines):
+                mm = re.match(r'^\s*>\s?(.*)$', lines[i])
+                if not mm:
+                    break
+                buf.append(mm.group(1).rstrip()); i += 1
+            paras, cur_p = [], []
+            for b in buf:
+                if b.strip() == '':
+                    if cur_p: paras.append(cur_p); cur_p = []
+                else:
+                    cur_p.append(b.strip())
+            if cur_p: paras.append(cur_p)
+            out.append('<blockquote>%s</blockquote>' % ''.join('<p>%s</p>' % inline(' '.join(p)) for p in paras))
+            continue
         if ln.strip().startswith('|') and i+1 < len(lines) and re.match(r'^\s*\|[\s:|-]+\|\s*$', lines[i+1]):
             close_list(lst)
             hdr = [c.strip() for c in ln.strip().strip('|').split('|')]
-            out.append('<table><thead><tr>' + ''.join('<th>%s</th>' % inline(c) for c in hdr) + '</tr></thead><tbody>')
+            out.append('<div class="table-wrap"><table><thead><tr>' + ''.join('<th>%s</th>' % inline(c) for c in hdr) + '</tr></thead><tbody>')
             i += 2
             while i < len(lines) and lines[i].strip().startswith('|'):
                 cells = [c.strip() for c in lines[i].strip().strip('|').split('|')]
                 out.append('<tr>' + ''.join('<td>%s</td>' % inline(c) for c in cells) + '</tr>'); i += 1
-            out.append('</tbody></table>'); continue
+            out.append('</tbody></table></div>'); continue
         if ln.strip() == '':
             close_list(lst); i += 1; continue
         close_list(lst); out.append('<p>%s</p>' % inline(ln)); i += 1
@@ -167,6 +182,8 @@ def nav_has(tree, prefix, cur):
         return False
     for item in tree:
         if item[0] in ('dir', 'ym', 'ymm'):
+            if item[0] == 'dir' and len(item) > 3 and item[3] == cur:
+                return True
             if nav_has(item[2], prefix, cur):
                 return True
         elif item[0] == 'file' and item[1] == cur:
@@ -184,7 +201,13 @@ def render_nav(tree, prefix="", cur=None):
                 dlink = item[3] if len(item) > 3 else None
                 dlabel = item[4] if len(item) > 4 else None
                 label = esc(dlabel) if dlabel else esc(re.sub(r'^\d+[-_]', '', item[1]))
-                head = ('<a href="%s">%s</a>' % (esc(prefix + dlink), label)) if dlink else ('<span>%s</span>' % label)
+                if dlink and dlink == cur:
+                    op = ' open'
+                    head = ('<a class="cur" href="%s">%s</a>' % (esc(prefix + dlink), label))
+                elif dlink:
+                    head = ('<a href="%s">%s</a>' % (esc(prefix + dlink), label))
+                else:
+                    head = '<span>%s</span>' % label
             else:
                 head = '<span>%s</span>' % esc(item[1])
             out.append('<li class="dir"><details%s><summary>%s</summary>%s</details></li>'
@@ -252,6 +275,7 @@ def main():
                 doc = f'''<!doctype html><html lang="{'ko' if lang == 'ko' else 'en'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(ttl)}</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="{up}assets/style.css?v={ASSET_V}">
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -265,10 +289,14 @@ def main():
 <meta property="og:image" content="https://96jangbc.github.io/plab/assets/img/hero-p4.jpg">
 <link rel="icon" type="image/png" href="{up}assets/img/favicon-32.png?v={ASSET_V}">
 <link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png?v={ASSET_V}"></head><body>
+<a class="skip" href="#main">본문 바로가기</a>
 <header class="top"><a class="brand" href="{up}index.html"><img class="logo" src="{up}assets/img/logo.png?v={ASSET_V}" alt=""> jangbc's AI life</a><span class="hright">{toggle}<span class="visits"><img alt="visitors" src="https://hits.sh/96jangbc.github.io/plab.svg?label=Views&amp;color=86b300&amp;labelColor=3a3f47"></span></span></header>
-<div class="wrap"><aside class="side">{navp}</aside>
-<main class="content">{md_to_html(body)}{cblock}</main></div>
+<div class="wrap"><aside class="side">
+<button class="navtoggle" type="button" aria-expanded="false" aria-controls="sitetree"><span aria-hidden="true">☰</span> 목차 · 메뉴<span class="chev" aria-hidden="true">▼</span></button>
+<div class="sitenav" id="sitetree">{navp}</div></aside>
+<main class="content" id="main">{md_to_html(body)}{cblock}</main></div>
 <footer class="foot">{foot}<span class="since"> · Since 2026-10-11 (<span id="sinceDays">1</span>일차)</span></footer>
+<script>(function(){{var b=document.querySelector(".navtoggle"),s=document.querySelector(".side");if(!b||!s)return;b.addEventListener("click",function(){{var o=s.classList.toggle("nav-open");b.setAttribute("aria-expanded",o?"true":"false");}});}})();</script>
 <script id="copyGuard">(function(){{
 function ed(t){{if(!t)return false;var n=t.nodeName?t.nodeName.toLowerCase():"";return n==="input"||n==="textarea"||t.isContentEditable===true;}}
 function bl(e){{if(ed(e.target))return;e.preventDefault();}}

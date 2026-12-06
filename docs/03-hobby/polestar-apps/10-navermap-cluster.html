@@ -1,0 +1,396 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>네이버지도 클러스터 내비 · jangbc's AI life</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/style.css?v=6b904be9">
+<meta name="description" content="🧭 네이버지도 클러스터 내비 폴스타4 계기판에 네이버지도의 안내를 띄우고, 상단바를 내 방식대로 바꾼 커스텀 빌드입니다. (네이버지도 6.13.1.2 기반) 개인 사용 목적으로 만든 빌드입니다. 원본 앱의 권리는 네이버에 있으며, 수정한 APK를 배포하지 않습니다. 기능과 설계">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://96jangbc.github.io/plab/03-hobby/polestar-apps/10-navermap-cluster.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="네이버지도 클러스터 내비 · jangbc's AI life">
+<meta property="og:description" content="🧭 네이버지도 클러스터 내비 폴스타4 계기판에 네이버지도의 안내를 띄우고, 상단바를 내 방식대로 바꾼 커스텀 빌드입니다. (네이버지도 6.13.1.2 기반) 개인 사용 목적으로 만든 빌드입니다. 원본 앱의 권리는 네이버에 있으며, 수정한 APK를 배포하지 않습니다. 기능과 설계">
+<meta property="og:url" content="https://96jangbc.github.io/plab/03-hobby/polestar-apps/10-navermap-cluster.html">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"네이버지도 클러스터 내비 · jangbc's AI life","description":"🧭 네이버지도 클러스터 내비 폴스타4 계기판에 네이버지도의 안내를 띄우고, 상단바를 내 방식대로 바꾼 커스텀 빌드입니다. (네이버지도 6.13.1.2 기반) 개인 사용 목적으로 만든 빌드입니다. 원본 앱의 권리는 네이버에 있으며, 수정한 APK를 배포하지 않습니다. 기능과 설계","inLanguage":"ko","url":"https://96jangbc.github.io/plab/03-hobby/polestar-apps/10-navermap-cluster.html","image":"https://96jangbc.github.io/plab/assets/img/hero-p4.jpg","author":{"@type":"Person","name":"jangbc"},"publisher":{"@type":"Organization","name":"jangbc's AI life"}}</script>
+<meta property="og:image" content="https://96jangbc.github.io/plab/assets/img/hero-p4.jpg">
+<link rel="icon" type="image/png" href="../../assets/img/favicon-32.png?v=6b904be9">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=6b904be9"></head><body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top"><a class="brand" href="../../index.html"><img class="logo" src="../../assets/img/logo.png?v=6b904be9" alt=""> jangbc's AI life</a><span class="hright"><span class="visits"><img alt="visitors" src="https://hits.sh/96jangbc.github.io/plab.svg?label=Views&amp;color=86b300&amp;labelColor=3a3f47"></span></span></header>
+<div class="wrap"><aside class="side">
+<button class="navtoggle" type="button" aria-expanded="false" aria-controls="sitetree"><span aria-hidden="true">☰</span> 목차 · 메뉴<span class="chev" aria-hidden="true">▼</span></button>
+<div class="sitenav" id="sitetree"><ul class="tree">
+<li class="dir"><details><summary><a href="../../01-tech/index.html">Tech</a></summary><ul class="tree">
+<li class="dir"><details><summary><a href="../../01-tech/notes/index.html">Tech Notes</a></summary><ul class="tree">
+<li class="file"><a href="../../01-tech/notes/aaos-overlay-tips.html">AAOS Overlay App Development Notes</a></li>
+<li class="file"><a href="../../01-tech/notes/opencode-go-models.html">OpenCode Go Model Analysis &amp; Picks</a></li>
+</ul></details></li>
+<li class="dir"><details><summary><a href="../../01-tech/papers/index.html">Papers</a></summary><ul class="tree">
+<li class="file"><a href="../../01-tech/papers/2005-fuel-cell-electrodes.html">High Performance Fuel Cell Electrodes using Solid-phase Synt</a></li>
+<li class="file"><a href="../../01-tech/papers/2005-hollow-sno2-microspheres.html">Simple synthesis of hollow tin dioxide microspheres and thei</a></li>
+<li class="file"><a href="../../01-tech/papers/2005-tio2-nanocrystals.html">Low-temperature synthesis of highly crystalline TiO2 nanocry</a></li>
+<li class="file"><a href="../../01-tech/papers/2012-ferrite-carbon-nanosheets.html">Direct synthesis of self-assembled ferrite/carbon hybrid nan</a></li>
+<li class="file"><a href="../../01-tech/papers/2012-gold-nanorod-silica.html">Highly monodisperse rattle-structured nanomaterials with gol</a></li>
+<li class="file"><a href="../../01-tech/papers/2012-sno2-graphene-hydrothermal.html">A facile hydrazine-assisted hydrothermal method for the depo</a></li>
+<li class="file"><a href="../../01-tech/papers/2013-hollow-carbon-surfactant.html">Simple synthesis of thin-layered hollow carbon nanostructure</a></li>
+<li class="file"><a href="../../01-tech/papers/2013-lifepo4-graphene.html">A chemically activated graphene-encapsulated LiFePO4 composi</a></li>
+<li class="file"><a href="../../01-tech/papers/2013-pt-graphene-electrochem.html">Preparation of well-dispersed Pt nanoparticles on solvotherm</a></li>
+<li class="file"><a href="../../01-tech/papers/2013-ptru-graphene-methanol.html">Enhanced Electrocatalytic Activity of Solvothermal Graphene</a></li>
+<li class="file"><a href="../../01-tech/papers/2013-solventless-fe3o4-graphene.html">Solventless synthesis of an iron-oxide/graphene nanocomposit</a></li>
+<li class="file"><a href="../../01-tech/papers/2014-iron-oxide-carbon-orr.html">Facile synthesis of one-dimensional iron-oxide/carbon hybrid</a></li>
+<li class="file"><a href="../../01-tech/papers/2014-mn3o4-ngraphene.html">In situ hydrothermal synthesis of Mn3O4 nanoparticles on nit</a></li>
+<li class="file"><a href="../../01-tech/papers/2014-solventfree-fe3o4-graphene.html">Simple Solvent-Free Synthesis of Iron-Oxide/Graphene Nanocom</a></li>
+<li class="file"><a href="../../01-tech/papers/2016-mos2-porous-carbon.html">Scalable Synthesis of Few-Layer MoS2 Incorporated into Hiera</a></li>
+<li class="file"><a href="../../01-tech/papers/2017-honeycomb-carbon-lis.html">Scalable synthesis of honeycomb-like ordered mesoporous carb</a></li>
+<li class="file"><a href="../../01-tech/papers/2019-oleate-pt-catalyst.html">Effective electrochemical activation of oleate-residue-foule</a></li>
+</ul></details></li>
+<li class="dir"><details><summary><a href="../../01-tech/pem/index.html">PEM</a></summary><ul class="tree">
+<li class="dir"><details><summary><span>2026</span></summary><ul class="tree">
+<li class="dir"><details><summary><span>Dec</span></summary><ul class="tree">
+<li class="file"><a href="../../01-tech/pem/2026-12-01.html">2026-12-01</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-12-02.html">2026-12-02</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-12-03.html">2026-12-03</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-12-04.html">2026-12-04</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-12-05.html">2026-12-05</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-12-06.html">2026-12-06</a></li>
+</ul></details></li>
+<li class="dir"><details><summary><span>Nov</span></summary><ul class="tree">
+<li class="file"><a href="../../01-tech/pem/2026-11-01.html">2026-11-01</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-02.html">2026-11-02</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-09.html">2026-11-09</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-10.html">2026-11-10</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-11.html">2026-11-11</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-12.html">2026-11-12</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-13.html">2026-11-13</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-14.html">2026-11-14</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-15.html">2026-11-15</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-16.html">2026-11-16</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-17.html">2026-11-17</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-18.html">2026-11-18</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-19.html">2026-11-19</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-20.html">2026-11-20</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-21.html">2026-11-21</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-22.html">2026-11-22</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-23.html">2026-11-23</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-24.html">2026-11-24</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-25.html">2026-11-25</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-26.html">2026-11-26</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-27.html">2026-11-27</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-28.html">2026-11-28</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-29.html">2026-11-29</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-11-30.html">2026-11-30</a></li>
+</ul></details></li>
+<li class="dir"><details><summary><span>Oct</span></summary><ul class="tree">
+<li class="file"><a href="../../01-tech/pem/2026-10-04.html">2026-10-04</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-05.html">2026-10-05</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-06.html">2026-10-06</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-07.html">2026-10-07</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-08.html">2026-10-08</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-09.html">2026-10-09</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-10.html">2026-10-10</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-11.html">2026-10-11</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-12.html">2026-10-12</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-13.html">2026-10-13</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-14.html">2026-10-14</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-15.html">2026-10-15</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-16.html">2026-10-16</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-17.html">2026-10-17</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-18.html">2026-10-18</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-19.html">2026-10-19</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-20.html">2026-10-20</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-21.html">2026-10-21</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-22.html">2026-10-22</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-23.html">2026-10-23</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-24.html">2026-10-24</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-25.html">2026-10-25</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-26.html">2026-10-26</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-27.html">2026-10-27</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-28.html">2026-10-28</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-29.html">2026-10-29</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-30.html">2026-10-30</a></li>
+<li class="file"><a href="../../01-tech/pem/2026-10-31.html">2026-10-31</a></li>
+</ul></details></li>
+</ul></details></li>
+</ul></details></li>
+</ul></details></li>
+<li class="dir"><details><summary><a href="../../02-invest/index.html">Invest</a></summary><ul class="tree">
+<li class="dir"><details><summary><a href="../../02-invest/realestate/index.html">부동산</a></summary><ul class="tree">
+<li class="dir"><details><summary><span>records</span></summary><ul class="tree">
+<li class="dir"><details><summary><span>2026</span></summary><ul class="tree">
+<li class="dir"><details><summary><span>Dec</span></summary><ul class="tree">
+<li class="file"><a href="../../02-invest/realestate/records/2026-12-06.html">2026-12-06</a></li>
+</ul></details></li>
+<li class="dir"><details><summary><span>Nov</span></summary><ul class="tree">
+<li class="file"><a href="../../02-invest/realestate/records/2026-11-29.html">2026-11-29</a></li>
+</ul></details></li>
+</ul></details></li>
+</ul></details></li>
+</ul></details></li>
+<li class="file"><a href="../../02-invest/trends.html">추세</a></li>
+<li class="dir"><details><summary><a href="../../02-invest/us-market/index.html">US Market</a></summary><ul class="tree">
+<li class="dir"><details><summary><span>2026</span></summary><ul class="tree">
+<li class="dir"><details><summary><span>Dec</span></summary><ul class="tree">
+<li class="file"><a href="../../02-invest/us-market/2026-12-01.html">2026-12-01</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-12-02.html">2026-12-02</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-12-03.html">2026-12-03</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-12-04.html">2026-12-04</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-12-05.html">2026-12-05</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-12-06.html">2026-12-06</a></li>
+</ul></details></li>
+<li class="dir"><details><summary><span>Nov</span></summary><ul class="tree">
+<li class="file"><a href="../../02-invest/us-market/2026-11-01.html">2026-11-01</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-02.html">2026-11-02</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-09.html">2026-11-09</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-10.html">2026-11-10</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-11.html">2026-11-11</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-12.html">2026-11-12</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-13.html">2026-11-13</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-14.html">2026-11-14</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-15.html">2026-11-15</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-16.html">2026-11-16</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-17.html">2026-11-17</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-18.html">2026-11-18</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-19.html">2026-11-19</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-20.html">2026-11-20</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-21.html">2026-11-21</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-22.html">2026-11-22</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-23.html">2026-11-23</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-24.html">2026-11-24</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-25.html">2026-11-25</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-26.html">2026-11-26</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-27.html">2026-11-27</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-28.html">2026-11-28</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-29.html">2026-11-29</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-11-30.html">2026-11-30</a></li>
+</ul></details></li>
+<li class="dir"><details><summary><span>Oct</span></summary><ul class="tree">
+<li class="file"><a href="../../02-invest/us-market/2026-10-04.html">2026-10-04</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-05.html">2026-10-05</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-06.html">2026-10-06</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-07.html">2026-10-07</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-08.html">2026-10-08</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-09.html">2026-10-09</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-10.html">2026-10-10</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-11.html">2026-10-11</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-12.html">2026-10-12</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-13.html">2026-10-13</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-14.html">2026-10-14</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-15.html">2026-10-15</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-16.html">2026-10-16</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-17.html">2026-10-17</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-18.html">2026-10-18</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-19.html">2026-10-19</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-20.html">2026-10-20</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-21.html">2026-10-21</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-22.html">2026-10-22</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-23.html">2026-10-23</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-24.html">2026-10-24</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-25.html">2026-10-25</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-26.html">2026-10-26</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-27.html">2026-10-27</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-28.html">2026-10-28</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-29.html">2026-10-29</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-30.html">2026-10-30</a></li>
+<li class="file"><a href="../../02-invest/us-market/2026-10-31.html">2026-10-31</a></li>
+</ul></details></li>
+</ul></details></li>
+</ul></details></li>
+<li class="dir"><details><summary><a href="../../02-invest/weekly/index.html">Weekly</a></summary><ul class="tree">
+<li class="dir"><details><summary><span>2026</span></summary><ul class="tree">
+<li class="dir"><details><summary><span>Dec</span></summary><ul class="tree">
+<li class="file"><a href="../../02-invest/weekly/2026-12-06.html">2026-12-06</a></li>
+</ul></details></li>
+<li class="dir"><details><summary><span>Nov</span></summary><ul class="tree">
+<li class="file"><a href="../../02-invest/weekly/2026-11-01.html">2026-11-01</a></li>
+<li class="file"><a href="../../02-invest/weekly/2026-11-08.html">2026-11-08</a></li>
+<li class="file"><a href="../../02-invest/weekly/2026-11-15.html">2026-11-15</a></li>
+<li class="file"><a href="../../02-invest/weekly/2026-11-21.html">2026-11-21</a></li>
+<li class="file"><a href="../../02-invest/weekly/2026-11-22.html">2026-11-22</a></li>
+<li class="file"><a href="../../02-invest/weekly/2026-11-23.html">2026-11-23</a></li>
+<li class="file"><a href="../../02-invest/weekly/2026-11-29.html">2026-11-29</a></li>
+</ul></details></li>
+<li class="dir"><details><summary><span>Oct</span></summary><ul class="tree">
+<li class="file"><a href="../../02-invest/weekly/2026-10-10.html">2026-10-10</a></li>
+<li class="file"><a href="../../02-invest/weekly/2026-10-11.html">2026-10-11</a></li>
+<li class="file"><a href="../../02-invest/weekly/2026-10-18.html">2026-10-18</a></li>
+<li class="file"><a href="../../02-invest/weekly/2026-10-25.html">2026-10-25</a></li>
+</ul></details></li>
+</ul></details></li>
+</ul></details></li>
+</ul></details></li>
+<li class="dir"><details open><summary><a href="../../03-hobby/index.html">Hobby</a></summary><ul class="tree">
+<li class="dir"><details open><summary><a href="../../03-hobby/polestar-apps/index.html">Polestar Apps</a></summary><ul class="tree">
+<li class="file"><a href="../../03-hobby/polestar-apps/01-gear.html">Gear Overlay</a></li>
+<li class="file"><a href="../../03-hobby/polestar-apps/02-trip.html">Efficiency Overlay</a></li>
+<li class="file"><a href="../../03-hobby/polestar-apps/03-speed.html">Speeding Alert</a></li>
+<li class="file"><a href="../../03-hobby/polestar-apps/04-youtube.html">YouTube Overlay</a></li>
+<li class="file"><a href="../../03-hobby/polestar-apps/05-web.html">Web Overlay</a></li>
+<li class="file"><a href="../../03-hobby/polestar-apps/06-shortcut.html">Shortcut Dock</a></li>
+<li class="file"><a href="../../03-hobby/polestar-apps/07-park-snap.html">Park Snapshot</a></li>
+<li class="file"><a href="../../03-hobby/polestar-apps/08-keyboard.html">Overlay Keyboard</a></li>
+<li class="file"><a href="../../03-hobby/polestar-apps/09-media.html">미디어 오버레이</a></li>
+<li class="file"><a class="cur" href="../../03-hobby/polestar-apps/10-navermap-cluster.html">네이버지도 클러스터 내비</a></li>
+<li class="file"><a href="../../03-hobby/polestar-apps/work-timeline.html">Work Timeline</a></li>
+</ul></details></li>
+</ul></details></li>
+<li class="dir"><details><summary><a href="../../04-books/index.html">Books</a></summary><ul class="tree">
+<li class="file"><a href="../../04-books/cheongchun-ui-dokseo.html">청춘의 독서</a></li>
+<li class="file"><a href="../../04-books/dasi-leader-ran-mueosinga.html">다시, 리더란 무엇인가</a></li>
+<li class="file"><a href="../../04-books/don-ui-sokseong.html">돈의 속성</a></li>
+<li class="file"><a href="../../04-books/dosi-wa-geu-bulhwaksilhan-byeok.html">도시와 그 불확실한 벽</a></li>
+<li class="file"><a href="../../04-books/e-equals-mc2.html">E=mc²</a></li>
+<li class="file"><a href="../../04-books/eotteoke-insaengeul-sal-geosinga.html">어떻게 인생을 살 것인가</a></li>
+<li class="file"><a href="../../04-books/geuui-unmyeong.html">그의 운명에 대한 아주 개인적인 생각</a></li>
+<li class="file"><a href="../../04-books/gonggan-ingan.html">공간 인간</a></li>
+<li class="file"><a href="../../04-books/han-seokjun-conversation.html">한석준의 대화의 기술</a></li>
+<li class="file"><a href="../../04-books/haneulgwa-baranggwa-byeolgwa-ingan.html">하늘과 바람과 별과 인간</a></li>
+<li class="file"><a href="../../04-books/maheune-ilkneun-schopenhauer.html">마흔에 읽는 쇼펜하우어</a></li>
+<li class="file"><a href="../../04-books/millionaire-speaking-class.html">백악관 말하기 수업</a></li>
+<li class="file"><a href="../../04-books/modeun-geoseun-giboneseo-sijakhanda.html">모든 것은 기본에서 시작한다</a></li>
+<li class="file"><a href="../../04-books/naui-don-manheun-godeunghakgyo-chingu.html">나의 돈 많은 고등학교 친구</a></li>
+<li class="file"><a href="../../04-books/odungi-imnida-man.html">오둥이입니다만!</a></li>
+<li class="file"><a href="../../04-books/project-hail-mary.html">프로젝트 헤일메리</a></li>
+<li class="file"><a href="../../04-books/psychology-of-money.html">돈의 심리학</a></li>
+<li class="file"><a href="../../04-books/sago-oeju.html">사고외주</a></li>
+<li class="file"><a href="../../04-books/sajang-hak-gaeron.html">사장학개론</a></li>
+<li class="file"><a href="../../04-books/sam-altman.html">미래를 사는 사람 샘 올트먼</a></li>
+<li class="file"><a href="../../04-books/seoneulhan-daehwa.html">서늘한 대화</a></li>
+<li class="file"><a href="../../04-books/sodeuk-hyeokmyeong.html">소득혁명</a></li>
+<li class="file"><a href="../../04-books/sonyeoni-onda.html">소년이 온다</a></li>
+<li class="file"><a href="../../04-books/the-giver.html">The Giver (더 기버) 기억전달자</a></li>
+<li class="file"><a href="../../04-books/the-power-of-moments.html">순간의 힘</a></li>
+<li class="file"><a href="../../04-books/trump-2-0.html">트럼프 2.0 시대</a></li>
+<li class="file"><a href="../../04-books/yeokhaengja.html">역행자(확장판)</a></li>
+</ul></details></li>
+<li class="dir"><details><summary><a href="../../06-life/index.html">Life</a></summary><ul class="tree">
+<li class="dir"><details><summary><a href="../../06-life/cars/index.html">Cars</a></summary><ul class="tree">
+<li class="file"><a href="../../06-life/cars/audi-etron.html">아우디 e-tron</a></li>
+<li class="file"><a href="../../06-life/cars/benz-a-w177.html">메르세데스 A220</a></li>
+<li class="file"><a href="../../06-life/cars/bmw-3-f30.html">BMW 3시리즈 GT</a></li>
+<li class="file"><a href="../../06-life/cars/bmw-5-g30.html">BMW 530e</a></li>
+<li class="file"><a href="../../06-life/cars/bmw-i4.html">BMW i4</a></li>
+<li class="file"><a href="../../06-life/cars/bmw-ix3.html">BMW iX3</a></li>
+<li class="file"><a href="../../06-life/cars/kia-ray.html">기아 레이</a></li>
+<li class="file"><a href="../../06-life/cars/kia-sportage-2.html">기아 스포티지 (2세대)</a></li>
+<li class="file"><a href="../../06-life/cars/polestar-4.html">폴스타 4 (현재)</a></li>
+<li class="file"><a href="../../06-life/cars/ssangyong-korando-van.html">쌍용 코란도 밴</a></li>
+<li class="file"><a href="../../06-life/cars/volvo-xc40-recharge.html">볼보 XC40 리차지</a></li>
+<li class="file"><a href="../../06-life/cars/vw-tiguan.html">폭스바겐 티구안</a></li>
+</ul></details></li>
+<li class="dir"><details><summary><a href="../../06-life/diary/index.html">Diary</a></summary><ul class="tree">
+<li class="file"><a href="../../06-life/diary/2026-10-11-walk-lake.html">2026-10-11 밤 산책 — 호수공원 분수쇼</a></li>
+</ul></details></li>
+<li class="dir"><details><summary><a href="../../06-life/sports/index.html">Sports</a></summary><ul class="tree">
+<li class="dir"><details><summary><a href="../../06-life/sports/baseball/index.html">Baseball</a></summary><ul class="tree">
+</ul></details></li>
+<li class="dir"><details><summary><a href="../../06-life/sports/football/index.html">Football</a></summary><ul class="tree">
+</ul></details></li>
+</ul></details></li>
+</ul></details></li>
+<li class="dir"><details><summary><a href="../../99-about/index.html">About</a></summary><ul class="tree">
+</ul></details></li>
+<li class="file"><a href="../../index.html">jangbc's AI life</a></li>
+</ul></div></aside>
+<main class="content" id="main"><h1>🧭 네이버지도 클러스터 내비</h1>
+<p><strong>폴스타4 계기판에 네이버지도의 안내를 띄우고, 상단바를 내 방식대로 바꾼 커스텀 빌드입니다.</strong> (네이버지도 6.13.1.2 기반)</p>
+<blockquote><p>개인 사용 목적으로 만든 빌드입니다. 원본 앱의 권리는 네이버에 있으며, 수정한 APK를 배포하지 않습니다. 기능과 설계만 기록합니다.</p></blockquote>
+<h2>이 프로젝트는?</h2>
+<p>폴스타4의 계기판은 순정 내비게이션 안내를 보여 주지만, 평소 쓰는 네이버지도의 안내를 그대로 띄우고 싶었습니다. 6.13.1.2에서 계기판 표시 코드가 동작하는 것을 확인한 뒤, <strong>상단 정보줄의 구성·테마·글꼴·경고 표시</strong>를 하나씩 바꿔 왔습니다.</p>
+<h2>계기판 상단바</h2>
+<p>한 줄에 8칸을 두고, 두 번째 줄에는 음악만 놓습니다. 음악이 없으면 두 번째 줄 자체를 숨깁니다.</p>
+<div class="table-wrap"><table><thead><tr><th>칸</th><th>표시</th></tr></thead><tbody>
+<tr><td>날짜</td><td><code>12.05 (금)</code></td></tr>
+<tr><td>시각</td><td><code>08:41</code></td></tr>
+<tr><td>단속</td><td>단속 종류 아이콘 + 남은 거리 (구간단속은 평균속도·남은 시간까지)</td></tr>
+<tr><td>다음 턴</td><td>회전 화살표 + 도로명 + 남은 거리 (다음다음 턴 포함)</td></tr>
+<tr><td>도착</td><td>도착 예정 시각</td></tr>
+<tr><td>남은 시간</td><td><code>1:25</code></td></tr>
+<tr><td>남은 거리</td><td><code>12.3km</code></td></tr>
+<tr><td>배터리</td><td><code>68% · 도착 54%</code></td></tr>
+<tr><td>음악(2행)</td><td>곡명·아티스트, 길면 자동 축소·마퀴</td></tr>
+</tbody></table></div>
+<ul>
+<li>계기판 폭 <strong>2200dp</strong> 기준으로 좌우 200dp를 비우고, 8칸 합계를 <strong>1800dp</strong>로 맞춰 좌우 페이드아웃 안쪽에 앉힘</li>
+<li>정보줄을 <strong>위/아래</strong> 중에서 고를 수 있음 (기본은 위)</li>
+<li>배터리는 차량 <code>CAR_ENERGY</code>·<code>CAR_INFO</code> 권한으로 현재 잔량과 도착 예상 잔량을 읽음</li>
+<li>음악은 알림·미디어 세션을 읽어 표시하므로 어떤 음악 앱을 틀어도 곡명이 뜸</li>
+</ul>
+<h2>배치와 테마</h2>
+<ul>
+<li>정보줄 배치 <strong>8종</strong> (한 줄·낮은 한 줄·차 뒤 한 줄·카드형 등)과 칸별 순서·표시 여부</li>
+<li><strong>테마 25종 · 글꼴 8종</strong> — 기본 테마, 고대비, 볼드 계열과 직접 조합</li>
+<li>상황 프리셋: 고속도로에서는 고대비, 주차 중에는 네온처럼 상황에 맞춰 전환</li>
+<li>지도 물들이기: 야간 투시경·호박 진공관·흑백 느와르 같은 색조를 지도에 입히고, 낮에도 적용</li>
+<li>설정 화면의 <strong>실시간 미리보기</strong>와 실차 렌더를 같은 코드로 그려 미리 본 그대로 나오게 함</li>
+</ul>
+<h2>과속 경고 워시</h2>
+<p>과속·단속 구간에서 화면 전체를 빨갛게 깜빡이면 눈이 피로합니다. 대신 <strong>가장자리 그라데이션(워시)</strong> 으로 알립니다.</p>
+<ul>
+<li>단속 종류에 따라 위치가 다름 — 후면 단속은 아래, 구간단속은 좌우, 일반·전방 단속은 위</li>
+<li>0.5초 켜짐/0.5초 꺼짐으로 깜빡이고, 정보줄 모드에서는 바 깜빡임을 워시로 대체</li>
+<li>경고음이 나는 기준과 같은 속도 판정을 써서, 소리와 화면이 어긋나지 않게 함</li>
+</ul>
+<h2>주행 편의 기능</h2>
+<ul>
+<li><strong>강제 이동 제거</strong>: 앱 프로세스가 시작될 때마다 설정·다른 앱에서 지도로 끌고 가던 동작을 없애고, 부팅 직후 자동 진입만 남김</li>
+<li><strong>음성 안내 배속 1.0~1.5배</strong>: 음악은 그대로 두고 안내 음성만 빠르게</li>
+<li><strong>음성·음악 공존</strong>: 안내 음성이 나올 때만 오디오 포커스를 잡고, 끝나면 바로 음악으로 돌려줌</li>
+<li><strong>교차로 실사 확대도</strong>: 교차로에 가까워지면 확대도가 뜨는데, 회전 방향에 따라 좌·우 위치를 자동으로 잡아 지도와 겹치지 않게 배치</li>
+<li><strong>계기판 지연 진단</strong>: 멈춤·느림 횟수를 진단 화면에 카운터로 남겨 렌더 부담을 확인</li>
+</ul>
+<h2>주행락과 안전</h2>
+<ul>
+<li>앱의 화면 대부분에 <code>distractionOptimized</code>를 넣어 주행 중 조작을 제한함</li>
+<li>시동 직후 지도가 완전히 뜨기 전에 출발하면 첫 주행락이 걸릴 수 있어, 지도가 뜬 뒤 출발하는 편이 좋음</li>
+<li>안내는 편의 기능이며, 실제 도로 상황과 표지판이 항상 우선입니다</li>
+</ul>
+<h2>설치와 주의</h2>
+<ul>
+<li>수정 빌드는 원본과 <strong>서명이 달라</strong> 순정 앱 위에 덮어쓰기 설치가 되지 않습니다. 기존 앱을 삭제해야 하며 저장된 즐겨찾기·설정이 초기화될 수 있습니다</li>
+<li>차량 OS 업데이트 뒤에는 계기판 표시가 달라질 수 있어, 설치 버전과 재부팅 여부를 먼저 확인합니다</li>
+<li>앱 업데이트가 오면 커스텀 빌드와 충돌하므로 자동 업데이트를 꺼 두고 사용합니다</li>
+</ul>
+<h2>버전 흐름</h2>
+<div class="table-wrap"><table><thead><tr><th>시기</th><th>바뀐 것</th></tr></thead><tbody>
+<tr><td>11-26</td><td>계기판 표시 첫 확인, 글자 크기 2배·3/4 조정</td></tr>
+<tr><td>11-28</td><td>상단바 1세대 — 한 줄 7칸, 신호등·음악·배터리</td></tr>
+<tr><td>11-29</td><td>1800dp 8칸 배치, 차로 안내 정리, 음성 배속·기울기</td></tr>
+<tr><td>11-30</td><td>과속 워시(방향별), 테마·프리셋 확장</td></tr>
+<tr><td>12-01~02</td><td>타일 레이아웃·실시간 미리보기, 구간단속 상세</td></tr>
+<tr><td>12-03~04</td><td>주행 중 테마 전환, 지도 물들이기, 테마 25종·글꼴 8종, 강제 이동 제거</td></tr>
+</tbody></table></div>
+<h2>배운 것</h2>
+<ul>
+<li>좌우 페이드아웃은 앱이 아니라 <strong>차량 OS의 비네팅 마스크</strong>라 지울 수 없음 → 상단바 안쪽 여백을 96dp로 들여 내용만 안쪽에 앉힘</li>
+<li>계기판 글자는 한 번에 크게 만들기보다 <strong>칸 폭 안에서 자동 축소·마퀴</strong>가 읽기 편함</li>
+<li>경고는 강한 색보다 <strong>가장자리 워시</strong>가 주행 중 눈에 덜 부담스러움</li>
+<li>커스텀 빌드는 원본 업데이트와 서명이 충돌하므로, <strong>버전을 고정하고 쓰는 전제</strong>가 안전함</li>
+</ul><section class="comments"><h3>💬 댓글</h3>
+<script src="https://giscus.app/client.js"
+  data-repo="96jangbc/plab"
+  data-repo-id="R_kgDOVDlG9A"
+  data-category="Announcements"
+  data-category-id="DIC_kwDOVDlG9M4DHfgF"
+  data-mapping="pathname"
+  data-strict="0"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="bottom"
+  data-theme="light"
+  data-lang="ko"
+  data-loading="lazy"
+  crossorigin="anonymous"
+  async></script>
+<noscript>댓글을 보려면 JavaScript를 켜 주세요.</noscript></section></main></div>
+<footer class="foot">© 2026 jangbc's AI life · Claw와 함께 만든 기록<span class="since"> · Since 2026-10-11 (<span id="sinceDays">1</span>일차)</span></footer>
+<script>(function(){var b=document.querySelector(".navtoggle"),s=document.querySelector(".side");if(!b||!s)return;b.addEventListener("click",function(){var o=s.classList.toggle("nav-open");b.setAttribute("aria-expanded",o?"true":"false");});})();</script>
+<script id="copyGuard">(function(){
+function ed(t){if(!t)return false;var n=t.nodeName?t.nodeName.toLowerCase():"";return n==="input"||n==="textarea"||t.isContentEditable===true;}
+function bl(e){if(ed(e.target))return;e.preventDefault();}
+document.addEventListener("copy",bl);document.addEventListener("cut",bl);
+document.addEventListener("contextmenu",bl);document.addEventListener("dragstart",bl);
+document.addEventListener("selectstart",bl);
+document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&(e.key==="c"||e.key==="x"||e.key==="a")){if(ed(e.target))return;e.preventDefault();}});
+})();</script>
+<script>(function(){var s=new Date("2026-10-11T00:00:00+09:00");var d=Math.floor((new Date()-s)/86400000)+1;if(d<1)d=1;var e=document.getElementById("sinceDays");if(e)e.textContent=d;})();</script>
+</body></html>

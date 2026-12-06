@@ -1,7 +1,8 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenCode Go 모델 분석과 추천 · jangbc's AI life</title>
-<link rel="stylesheet" href="../../assets/style.css?v=ed41d4ec">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/style.css?v=6b904be9">
 <meta name="description" content="🤖 OpenCode Go 모델 분석과 추천 코딩 에이전트용 구독 OpenCode Go (월 $10)에서 어떤 모델을 쓰면 좋을지 정리했습니다. 특히 상시로 돌아가는 AI 조력자(에이전트) 관점에서 "무엇이 효율적인가"를 기준으로 봤습니다. 효율의 기준 긴 세션에서 에이전트는 매">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://96jangbc.github.io/plab/01-tech/notes/opencode-go-models.html">
@@ -12,10 +13,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"OpenCode Go 모델 분석과 추천 · jangbc's AI life","description":"🤖 OpenCode Go 모델 분석과 추천 코딩 에이전트용 구독 OpenCode Go (월 $10)에서 어떤 모델을 쓰면 좋을지 정리했습니다. 특히 상시로 돌아가는 AI 조력자(에이전트) 관점에서 "무엇이 효율적인가"를 기준으로 봤습니다. 효율의 기준 긴 세션에서 에이전트는 매","inLanguage":"ko","url":"https://96jangbc.github.io/plab/01-tech/notes/opencode-go-models.html","image":"https://96jangbc.github.io/plab/assets/img/hero-p4.jpg","author":{"@type":"Person","name":"jangbc"},"publisher":{"@type":"Organization","name":"jangbc's AI life"}}</script>
 <meta property="og:image" content="https://96jangbc.github.io/plab/assets/img/hero-p4.jpg">
-<link rel="icon" type="image/png" href="../../assets/img/favicon-32.png?v=ed41d4ec">
-<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=ed41d4ec"></head><body>
-<header class="top"><a class="brand" href="../../index.html"><img class="logo" src="../../assets/img/logo.png?v=ed41d4ec" alt=""> jangbc's AI life</a><span class="hright"><a class="lang" href="../../en/01-tech/notes/opencode-go-models.html">🇺🇸 English</a><span class="visits"><img alt="visitors" src="https://hits.sh/96jangbc.github.io/plab.svg?label=Views&amp;color=86b300&amp;labelColor=3a3f47"></span></span></header>
-<div class="wrap"><aside class="side"><ul class="tree">
+<link rel="icon" type="image/png" href="../../assets/img/favicon-32.png?v=6b904be9">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=6b904be9"></head><body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top"><a class="brand" href="../../index.html"><img class="logo" src="../../assets/img/logo.png?v=6b904be9" alt=""> jangbc's AI life</a><span class="hright"><a class="lang" href="../../en/01-tech/notes/opencode-go-models.html">🇺🇸 English</a><span class="visits"><img alt="visitors" src="https://hits.sh/96jangbc.github.io/plab.svg?label=Views&amp;color=86b300&amp;labelColor=3a3f47"></span></span></header>
+<div class="wrap"><aside class="side">
+<button class="navtoggle" type="button" aria-expanded="false" aria-controls="sitetree"><span aria-hidden="true">☰</span> 목차 · 메뉴<span class="chev" aria-hidden="true">▼</span></button>
+<div class="sitenav" id="sitetree"><ul class="tree">
 <li class="dir"><details open><summary><a href="../../01-tech/index.html">Tech</a></summary><ul class="tree">
 <li class="dir"><details open><summary><a href="../../01-tech/notes/index.html">Tech Notes</a></summary><ul class="tree">
 <li class="file"><a href="../../01-tech/notes/aaos-overlay-tips.html">AAOS Overlay App Development Notes</a></li>
@@ -224,6 +228,8 @@
 <li class="file"><a href="../../03-hobby/polestar-apps/06-shortcut.html">Shortcut Dock</a></li>
 <li class="file"><a href="../../03-hobby/polestar-apps/07-park-snap.html">Park Snapshot</a></li>
 <li class="file"><a href="../../03-hobby/polestar-apps/08-keyboard.html">Overlay Keyboard</a></li>
+<li class="file"><a href="../../03-hobby/polestar-apps/09-media.html">미디어 오버레이</a></li>
+<li class="file"><a href="../../03-hobby/polestar-apps/10-navermap-cluster.html">네이버지도 클러스터 내비</a></li>
 <li class="file"><a href="../../03-hobby/polestar-apps/work-timeline.html">Work Timeline</a></li>
 </ul></details></li>
 </ul></details></li>
@@ -284,8 +290,8 @@
 <li class="dir"><details><summary><a href="../../99-about/index.html">About</a></summary><ul class="tree">
 </ul></details></li>
 <li class="file"><a href="../../index.html">jangbc's AI life</a></li>
-</ul></aside>
-<main class="content"><h1>🤖 OpenCode Go 모델 분석과 추천</h1>
+</ul></div></aside>
+<main class="content" id="main"><h1>🤖 OpenCode Go 모델 분석과 추천</h1>
 <p>코딩 에이전트용 구독 <strong>OpenCode Go</strong>(월 $10)에서 어떤 모델을 쓰면 좋을지 정리했습니다.</p>
 <p>특히 <strong>상시로 돌아가는 AI 조력자(에이전트)</strong> 관점에서 "무엇이 효율적인가"를 기준으로 봤습니다.</p>
 <h2>효율의 기준</h2>
@@ -299,7 +305,7 @@
 <li><strong>프라이버시</strong> (학습 미사용 여부)</li>
 </ol>
 <h2>모델별 요약 (Go)</h2>
-<table><thead><tr><th>모델</th><th>입력/출력 ($/1M)</th><th>캐시 읽기</th><th>월 한도</th><th>메모</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>모델</th><th>입력/출력 ($/1M)</th><th>캐시 읽기</th><th>월 한도</th><th>메모</th></tr></thead><tbody>
 <tr><td><strong>DeepSeek V4.1 Flash</strong></td><td>0.15 / 0.60</td><td><strong>0.003</strong></td><td>$60</td><td>캐시 최저 · 이미지 · 1M</td></tr>
 <tr><td>GLM-5.3-Flash</td><td>0.15 / 0.50</td><td>0.03</td><td>$60</td><td>저가 · 코딩 강점</td></tr>
 <tr><td>Mimo-V2.6-Flash</td><td>0.14 / 0.28</td><td>0.0028</td><td>$60</td><td>초저가 대량</td></tr>
@@ -309,7 +315,7 @@
 <tr><td>GLM-5.3</td><td>1.40 / 4.40</td><td>0.26</td><td>$15</td><td>고성능</td></tr>
 <tr><td>Grok 4.7 / 4.6</td><td>2.00 / 6.00</td><td>0.50</td><td>$15</td><td>비쌈</td></tr>
 <tr><td>LongCat 2.5 / Step 5 Preview</td><td>무료</td><td>—</td><td>무제한</td><td>한정 기간 무료</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h2>결론 (상황별)</h2>
 <ul>
 <li><strong>메인 · 상시 에이전트</strong>: <code>deepseek-v4.1-flash</code> — 캐시 최저 + 월 한도 $60 + 이미지 + 1M 컨텍스트</li>
@@ -329,7 +335,7 @@
 <li>한도 규칙: 모델별 월 달러 한도 = <strong>5시간 20% · 주 50% · 월 100%</strong></li>
 <li>문서: &lt;<a href="https://opencode.ai/docs/ko/go/&gt" target="_blank" rel="noopener">https://opencode.ai/docs/ko/go/&gt</a>;</li>
 </ul>
-<blockquote>이 글은 정리 시점의 정보입니다. 모델·가격·한도는 수시로 바뀌므로 문서를 확인하세요.</blockquote><section class="comments"><h3>💬 댓글</h3>
+<blockquote><p>이 글은 정리 시점의 정보입니다. 모델·가격·한도는 수시로 바뀌므로 문서를 확인하세요.</p></blockquote><section class="comments"><h3>💬 댓글</h3>
 <script src="https://giscus.app/client.js"
   data-repo="96jangbc/plab"
   data-repo-id="R_kgDOVDlG9A"
@@ -347,6 +353,7 @@
   async></script>
 <noscript>댓글을 보려면 JavaScript를 켜 주세요.</noscript></section></main></div>
 <footer class="foot">© 2026 jangbc's AI life · Claw와 함께 만든 기록<span class="since"> · Since 2026-10-11 (<span id="sinceDays">1</span>일차)</span></footer>
+<script>(function(){var b=document.querySelector(".navtoggle"),s=document.querySelector(".side");if(!b||!s)return;b.addEventListener("click",function(){var o=s.classList.toggle("nav-open");b.setAttribute("aria-expanded",o?"true":"false");});})();</script>
 <script id="copyGuard">(function(){
 function ed(t){if(!t)return false;var n=t.nodeName?t.nodeName.toLowerCase():"";return n==="input"||n==="textarea"||t.isContentEditable===true;}
 function bl(e){if(ed(e.target))return;e.preventDefault();}

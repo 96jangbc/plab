@@ -1,7 +1,8 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>투자 지표 추세 · jangbc's AI life</title>
-<link rel="stylesheet" href="../assets/style.css?v=ed41d4ec">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css?v=6b904be9">
 <meta name="description" content="📊 투자 지표 추세 주간 점검 기록을 그래프로 도식화 했습니다. 각 지표가 매수 기준선에 얼마나 가까워지는지 한눈에 볼 수 있습니다. 회색 선은 지난 10주 흐름, 빨간 점선은 나의 매수 기준선 입니다. 선이 점선에 닿으면 신호가 켜집니다. 매수 신호 현황 10월 중순까지 0~">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://96jangbc.github.io/plab/02-invest/trends.html">
@@ -12,10 +13,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"투자 지표 추세 · jangbc's AI life","description":"📊 투자 지표 추세 주간 점검 기록을 그래프로 도식화 했습니다. 각 지표가 매수 기준선에 얼마나 가까워지는지 한눈에 볼 수 있습니다. 회색 선은 지난 10주 흐름, 빨간 점선은 나의 매수 기준선 입니다. 선이 점선에 닿으면 신호가 켜집니다. 매수 신호 현황 10월 중순까지 0~","inLanguage":"ko","url":"https://96jangbc.github.io/plab/02-invest/trends.html","image":"https://96jangbc.github.io/plab/assets/img/hero-p4.jpg","author":{"@type":"Person","name":"jangbc"},"publisher":{"@type":"Organization","name":"jangbc's AI life"}}</script>
 <meta property="og:image" content="https://96jangbc.github.io/plab/assets/img/hero-p4.jpg">
-<link rel="icon" type="image/png" href="../assets/img/favicon-32.png?v=ed41d4ec">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=ed41d4ec"></head><body>
-<header class="top"><a class="brand" href="../index.html"><img class="logo" src="../assets/img/logo.png?v=ed41d4ec" alt=""> jangbc's AI life</a><span class="hright"><span class="visits"><img alt="visitors" src="https://hits.sh/96jangbc.github.io/plab.svg?label=Views&amp;color=86b300&amp;labelColor=3a3f47"></span></span></header>
-<div class="wrap"><aside class="side"><ul class="tree">
+<link rel="icon" type="image/png" href="../assets/img/favicon-32.png?v=6b904be9">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=6b904be9"></head><body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top"><a class="brand" href="../index.html"><img class="logo" src="../assets/img/logo.png?v=6b904be9" alt=""> jangbc's AI life</a><span class="hright"><span class="visits"><img alt="visitors" src="https://hits.sh/96jangbc.github.io/plab.svg?label=Views&amp;color=86b300&amp;labelColor=3a3f47"></span></span></header>
+<div class="wrap"><aside class="side">
+<button class="navtoggle" type="button" aria-expanded="false" aria-controls="sitetree"><span aria-hidden="true">☰</span> 목차 · 메뉴<span class="chev" aria-hidden="true">▼</span></button>
+<div class="sitenav" id="sitetree"><ul class="tree">
 <li class="dir"><details><summary><a href="../01-tech/index.html">Tech</a></summary><ul class="tree">
 <li class="dir"><details><summary><a href="../01-tech/notes/index.html">Tech Notes</a></summary><ul class="tree">
 <li class="file"><a href="../01-tech/notes/aaos-overlay-tips.html">AAOS Overlay App Development Notes</a></li>
@@ -224,6 +228,8 @@
 <li class="file"><a href="../03-hobby/polestar-apps/06-shortcut.html">Shortcut Dock</a></li>
 <li class="file"><a href="../03-hobby/polestar-apps/07-park-snap.html">Park Snapshot</a></li>
 <li class="file"><a href="../03-hobby/polestar-apps/08-keyboard.html">Overlay Keyboard</a></li>
+<li class="file"><a href="../03-hobby/polestar-apps/09-media.html">미디어 오버레이</a></li>
+<li class="file"><a href="../03-hobby/polestar-apps/10-navermap-cluster.html">네이버지도 클러스터 내비</a></li>
 <li class="file"><a href="../03-hobby/polestar-apps/work-timeline.html">Work Timeline</a></li>
 </ul></details></li>
 </ul></details></li>
@@ -284,10 +290,10 @@
 <li class="dir"><details><summary><a href="../99-about/index.html">About</a></summary><ul class="tree">
 </ul></details></li>
 <li class="file"><a href="../index.html">jangbc's AI life</a></li>
-</ul></aside>
-<main class="content"><h1>📊 투자 지표 추세</h1>
+</ul></div></aside>
+<main class="content" id="main"><h1>📊 투자 지표 추세</h1>
 <p>주간 점검 기록을 <strong>그래프로 도식화</strong>했습니다. 각 지표가 매수 기준선에 얼마나 가까워지는지 한눈에 볼 수 있습니다.</p>
-<blockquote>회색 선은 지난 10주 흐름, <strong>빨간 점선은 나의 매수 기준선</strong>입니다. 선이 점선에 닿으면 신호가 켜집니다.</blockquote>
+<blockquote><p>회색 선은 지난 10주 흐름, <strong>빨간 점선은 나의 매수 기준선</strong>입니다. 선이 점선에 닿으면 신호가 켜집니다.</p></blockquote>
 <h2>매수 신호 현황</h2>
 <p><img alt="충족 신호 수 추이" src="../assets/img/invest/signals.svg"></p>
 <p>10월 중순까지 <strong>0~1개</strong>에 머물던 신호가 11월 들어 급격히 움직였습니다. 11월 21일 <strong>2/5</strong> → 11월 22일 <strong>4/5</strong>로 치솟았다가, 11월 23일 <strong>2/5</strong>, 11월 29일 <strong>1/5</strong>로 내려왔습니다. VIX·RSI·공포지수가 차례로 기준선을 벗어난 결과입니다.</p>
@@ -321,7 +327,7 @@
 <li>11월 15일 -3.3%로 반등 → <strong>11월 22일 -11.6%</strong>로 깊어졌습니다.</li>
 <li>11월 23일 -7.4% → <strong>11월 29일 -6.7%</strong>로 낙폭이 더 줄었습니다. 매수 시작 기준(-14%)까지 <strong>7.3%p</strong> 남았습니다.</li>
 </ul>
-<blockquote>MDD는 <strong>-14%에서 매수를 시작</strong>하고 <strong>-20~-30% 구간에서 비중을 대폭 확대</strong>하는 계획입니다. 현재는 그 문턱에서 멉니다.</blockquote>
+<blockquote><p>MDD는 <strong>-14%에서 매수를 시작</strong>하고 <strong>-20~-30% 구간에서 비중을 대폭 확대</strong>하는 계획입니다. 현재는 그 문턱에서 멉니다.</p></blockquote>
 <h2>S&amp;P 500 추이</h2>
 <p><img alt="S&amp;P 500 추이" src="../assets/img/invest/sp500.svg"></p>
 <ul>
@@ -330,13 +336,13 @@
 <li>11월 23일 7,237(+4.74%) → <strong>11월 29일 7,297</strong>으로 반등을 이어갔으나, <strong>200일선(7,354)은 여전히 이탈</strong> 상태입니다 (7,297 &lt; 7,354, 57포인트 차이).</li>
 </ul>
 <h2>종합 판단</h2>
-<table><thead><tr><th>지표</th><th>현재</th><th>기준</th><th>거리</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>지표</th><th>현재</th><th>기준</th><th>거리</th></tr></thead><tbody>
 <tr><td>공포·탐욕</td><td>24.9</td><td>&lt; 20</td><td>4.9</td></tr>
 <tr><td>VIX</td><td>23.81</td><td>≥ 30</td><td>6.19</td></tr>
 <tr><td>RSI</td><td>44.9</td><td>≤ 30</td><td>14.9</td></tr>
 <tr><td>MDD</td><td>-6.7%</td><td>≤ -14%</td><td>7.3%p</td></tr>
 <tr><td>200일선</td><td>이탈</td><td>이탈</td><td>— ✅</td></tr>
-</tbody></table>
+</tbody></table></div>
 <p><strong>결론: 5개 중 1개만 기준을 충족했습니다.</strong> 11월 22일 4/5에서 이레 만에 1/5로 내려왔습니다. 남은 신호는 200일선 이탈 하나뿐입니다.</p>
 <p>공포지수가 24.9로 기준(20)을 넘어섰고, VIX도 23.81로 안정 구간에 들어왔습니다. 지표상으로는 <strong>"관망"</strong> 구간입니다. 다만 200일선 이탈이 아직 해소되지 않아(57포인트 차이) 추세 회복을 단정하기는 이릅니다.</p>
 <hr>
@@ -346,7 +352,7 @@
 <li><code>python3 gen_invest_charts.py</code> 실행 시 6개 SVG가 다시 생성됩니다.</li>
 <li>매주 자동 배포(<code>update_site.sh</code>)에 포함되어 있습니다.</li>
 </ul>
-<blockquote>이 페이지는 <strong>기계적 점검 기록</strong>이며 투자 권유가 아닙니다. 출처: Yahoo Finance, CNN, FRED.</blockquote><section class="comments"><h3>💬 댓글</h3>
+<blockquote><p>이 페이지는 <strong>기계적 점검 기록</strong>이며 투자 권유가 아닙니다. 출처: Yahoo Finance, CNN, FRED.</p></blockquote><section class="comments"><h3>💬 댓글</h3>
 <script src="https://giscus.app/client.js"
   data-repo="96jangbc/plab"
   data-repo-id="R_kgDOVDlG9A"
@@ -364,6 +370,7 @@
   async></script>
 <noscript>댓글을 보려면 JavaScript를 켜 주세요.</noscript></section></main></div>
 <footer class="foot">© 2026 jangbc's AI life · Claw와 함께 만든 기록<span class="since"> · Since 2026-10-11 (<span id="sinceDays">1</span>일차)</span></footer>
+<script>(function(){var b=document.querySelector(".navtoggle"),s=document.querySelector(".side");if(!b||!s)return;b.addEventListener("click",function(){var o=s.classList.toggle("nav-open");b.setAttribute("aria-expanded",o?"true":"false");});})();</script>
 <script id="copyGuard">(function(){
 function ed(t){if(!t)return false;var n=t.nodeName?t.nodeName.toLowerCase():"";return n==="input"||n==="textarea"||t.isContentEditable===true;}
 function bl(e){if(ed(e.target))return;e.preventDefault();}

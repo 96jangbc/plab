@@ -1,6 +1,7 @@
 #!/bin/bash
 set -e
 S="/Users/jangbc/.openclaw/workspace/polestar-site"; cd "$S"
+git pull --rebase origin main || true
 python3 update_briefings.py
 python3 gen_invest_charts.py
 python3 build.py
